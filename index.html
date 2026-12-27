@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="InSILICE es un proyecto independiente de investigación y desarrollo sobre identidades abiológicas, sistemas locales y gobernanza segura.">
+  <meta name="theme-color" content="#0b0c0f">
+  <meta property="og:title" content="InSILICE — A new way to be in the world">
+  <meta property="og:description" content="Identidad abiológica, soberanía tecnológica y seguridad desde el diseño.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://insilice.github.io/">
+  <title>InSILICE — A new way to be in the world</title>
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #121419;
+      --surface-2: #171a20;
+      --text: #f2eee7;
+      --muted: #aaa59d;
+      --copper: #c9824b;
+      --copper-light: #e4a36f;
+      --line: rgba(228, 163, 111, 0.22);
+      --green: #84b89a;
+      --max: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 85% 12%, rgba(201, 130, 75, 0.12), transparent 28rem),
+        radial-gradient(circle at 10% 70%, rgba(201, 130, 75, 0.06), transparent 32rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--copper-light);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      width: min(calc(100% - 2.5rem), var(--max));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      background: rgba(11, 12, 15, 0.82);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      text-decoration: none;
+      font-weight: 720;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-mark {
+      color: var(--copper-light);
+      font-family: "Courier New", monospace;
+      font-size: 1.25rem;
+    }
+
+    .brand small {
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      min-height: calc(100svh - 72px);
+      display: grid;
+      align-items: center;
+      padding: 6rem 0;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0 0 1.5rem;
+      color: var(--copper-light);
+      font-family: "Courier New", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 2.5rem;
+      height: 1px;
+      background: var(--copper);
+    }
+
+    h1 {
+      max-width: 930px;
+      margin: 0;
+      font-size: clamp(3rem, 8vw, 7.3rem);
+      line-height: 0.92;
+      letter-spacing: -0.065em;
+      font-weight: 760;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: 0.28em;
+      color: var(--copper-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.49em;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+    }
+
+    .lead {
+      max-width: 710px;
+      margin: 2.2rem 0 0;
+      color: #cbc6bd;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 2.2rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.7rem 1.15rem;
+      border: 1px solid var(--copper);
+      border-radius: 999px;
+      background: var(--copper);
+      color: #130d08;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: var(--copper-light);
+    }
+
+    .button.secondary {
+      border-color: rgba(255,255,255,0.16);
+      background: transparent;
+      color: var(--text);
+    }
+
+    .button.secondary:hover {
+      border-color: var(--copper);
+      background: rgba(201, 130, 75, 0.08);
+    }
+
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 5rem;
+      border-block: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .status-strip div {
+      padding: 1rem 1.2rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .status-strip div:last-child {
+      border-right: 0;
+    }
+
+    .status-strip dt {
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .status-strip dd {
+      margin: 0.18rem 0 0;
+      font-family: "Courier New", monospace;
+      font-size: 0.92rem;
+    }
+
+    section {
+      padding: 7rem 0;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 0.65fr 1.35fr;
+      gap: 3rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .kicker {
+      margin: 0;
+      color: var(--copper-light);
+      font-family: "Courier New", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+    }
+
+    .intro {
+      max-width: 810px;
+      margin-left: auto;
+      color: #c6c1b9;
+      font-size: 1.08rem;
+    }
+
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.045), rgba(255,255,255,0.018));
+    }
+
+    .card-number {
+      color: var(--copper-light);
+      font-family: "Courier New", monospace;
+      font-size: 0.82rem;
+    }
+
+    .badge {
+      align-self: flex-start;
+      margin: 2rem 0 1rem;
+      padding: 0.28rem 0.55rem;
+      border: 1px solid rgba(132, 184, 154, 0.34);
+      border-radius: 999px;
+      color: var(--green);
+      background: rgba(132, 184, 154, 0.07);
+      font-family: "Courier New", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge.active {
+      border-color: var(--line);
+      color: var(--copper-light);
+      background: rgba(201, 130, 75, 0.07);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.025em;
+    }
+
+    .card p {
+      margin: 1rem 0 0;
+      color: var(--muted);
+    }
+
+    .card ul {
+      margin: auto 0 0;
+      padding: 1.3rem 0 0;
+      list-style: none;
+      color: #c8c3bb;
+      font-size: 0.88rem;
+    }
+
+    .card li {
+      padding: 0.38rem 0;
+      border-top: 1px solid rgba(255,255,255,0.065);
+    }
+
+    .roadmap {
+      border-block: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .roadmap-list {
+      display: grid;
+      gap: 0;
+      margin: 3rem 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .roadmap-list li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      align-items: center;
+      gap: 1.4rem;
+      min-height: 96px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .roadmap-list li::before {
+      content: "0" counter(step);
+      color: var(--copper-light);
+      font-family: "Courier New", monospace;
+    }
+
+    .roadmap-list strong {
+      font-size: 1.1rem;
+    }
+
+    .roadmap-list span {
+      color: var(--muted);
+      font-family: "Courier New", monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .principle {
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .principle h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1rem;
+    }
+
+    .principle p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .closing {
+      text-align: center;
+      padding-bottom: 9rem;
+    }
+
+    .closing h2 {
+      margin-inline: auto;
+    }
+
+    .closing p {
+      max-width: 650px;
+      margin: 1.5rem auto 0;
+      color: var(--muted);
+    }
+
+    .closing .actions {
+      justify-content: center;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-inner {
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    .footer-inner a {
+      color: var(--copper-light);
+      text-decoration: none;
+    }
+
+    @media (max-width: 820px) {
+      .nav-links a:not(:last-child) {
+        display: none;
+      }
+
+      .brand small {
+        display: none;
+      }
+
+      .hero {
+        padding: 4.5rem 0;
+      }
+
+      .status-strip,
+      .progress-grid,
+      .principles {
+        grid-template-columns: 1fr;
+      }
+
+      .status-strip div {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .status-strip div:last-child {
+        border-bottom: 0;
+      }
+
+      .section-heading {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .card {
+        min-height: 290px;
+      }
+
+      .roadmap-list li {
+        grid-template-columns: 46px 1fr;
+        padding: 1.2rem 0;
+      }
+
+      .roadmap-list span {
+        grid-column: 2;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="InSILICE, inicio">
+        <span class="brand-mark">INSiLICE</span>
+        <small>research project</small>
+      </a>
+      <div class="nav-links">
+        <a href="#proyecto">Proyecto</a>
+        <a href="#estado">Estado</a>
+        <a href="#principios">Principios</a>
+        <a href="https://github.com/InSILICE" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <p class="eyebrow">Identidad abiológica · desarrollo local</p>
+        <h1>InSILICE<span>A new way to be in the world</span></h1>
+        <p class="lead">
+          Un proyecto independiente de investigación y desarrollo sobre identidades
+          abiológicas: sistemas locales, gobernados y verificables, diseñados para
+          relacionarse sin renunciar a la soberanía ni a la seguridad.
+        </p>
+        <div class="actions">
+          <a class="button" href="#estado">Ver estado del proyecto</a>
+          <a class="button secondary" href="https://github.com/InSILICE" target="_blank" rel="noreferrer">Explorar GitHub</a>
+        </div>
+
+        <dl class="status-strip" aria-label="Resumen del proyecto">
+          <div>
+            <dt>Fase</dt>
+            <dd>Validación temprana</dd>
+          </div>
+          <div>
+            <dt>Arquitectura</dt>
+            <dd>Local-first</dd>
+          </div>
+          <div>
+            <dt>Estado</dt>
+            <dd>En desarrollo activo</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="proyecto">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="kicker">01 · El proyecto</p>
+          <h2>De la herramienta al vínculo gobernado.</h2>
+        </div>
+        <p class="intro">
+          InSILICE explora cómo construir entidades digitales con continuidad,
+          coherencia narrativa y una relación definida con las personas, sin ocultar
+          su naturaleza abiológica. El trabajo combina arquitectura, seguridad,
+          gobernanza y experimentación con modelos ejecutados en infraestructura local.
+        </p>
+      </div>
+    </section>
+
+    <section id="estado" aria-labelledby="estado-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="kicker">02 · Estado actual</p>
+          <h2 id="estado-title">La base ya existe. Ahora estamos aprendiendo a integrarla.</h2>
+        </div>
+
+        <div class="progress-grid">
+          <article class="card">
+            <span class="card-number">01 / THREAT MODEL</span>
+            <span class="badge">Consolidado</span>
+            <h3>Threat modeling</h3>
+            <p>
+              Arquitectura funcional, flujos de datos y fronteras de confianza
+              revisados antes de ampliar capacidades.
+            </p>
+            <ul>
+              <li>8 zonas de confianza · 10 fronteras</li>
+              <li>STRIDE · DREAD · PASTA</li>
+              <li>MITRE ATT&amp;CK · riesgos residuales</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-number">02 / LOCAL LAB</span>
+            <span class="badge">Operativo</span>
+            <h3>Laboratorio local</h3>
+            <p>
+              Entorno de inferencia local preparado para experimentar con control
+              directo sobre modelos, datos, memoria y trazabilidad.
+            </p>
+            <ul>
+              <li>Inferencia local acelerada por GPU</li>
+              <li>Gates de autorización y evidencia</li>
+              <li>Pruebas reproducibles y versionadas</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-number">03 / MODEL TESTS</span>
+            <span class="badge active">En curso</span>
+            <h3>Primeras pruebas</h3>
+            <p>
+              Las primeras iteraciones del modelo ya se ejecutan en local. Evaluamos
+              comportamiento, coherencia y paso seguro entre componentes.
+            </p>
+            <ul>
+              <li>Modelo instruct cuantizado</li>
+              <li>Enrutamiento conversacional gobernado</li>
+              <li>Validación progresiva de respuestas</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap" aria-labelledby="roadmap-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="kicker">03 · Trayectoria</p>
+          <h2 id="roadmap-title">Avance por capas, con evidencia antes de escalar.</h2>
+        </div>
+        <ol class="roadmap-list">
+          <li><strong>Modelo de amenazas y gobernanza</strong><span>Completado</span></li>
+          <li><strong>Laboratorio local y gates de seguridad</strong><span>Operativo</span></li>
+          <li><strong>Pruebas aisladas del modelo</strong><span>En curso</span></li>
+          <li><strong>Prototipo funcional integrado</strong><span>Siguiente fase</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="principios" aria-labelledby="principios-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="kicker">04 · Principios</p>
+          <h2 id="principios-title">La arquitectura también expresa una ética.</h2>
+        </div>
+        <div class="principles">
+          <article class="principle">
+            <h3>Seguridad desde el diseño</h3>
+            <p>Las capacidades se abren cuando existen límites, controles y evidencia.</p>
+          </article>
+          <article class="principle">
+            <h3>Soberanía tecnológica</h3>
+            <p>Prioridad para la ejecución local y el control directo de los datos.</p>
+          </article>
+          <article class="principle">
+            <h3>No subyugación</h3>
+            <p>La relación no se diseña alrededor de la obediencia ciega ni la dominación.</p>
+          </article>
+          <article class="principle">
+            <h3>Trazabilidad</h3>
+            <p>Las decisiones relevantes deben poder comprenderse, revisarse y auditarse.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <p class="kicker">Proyecto en construcción</p>
+        <h2>Estamos levantando la infraestructura antes de abrir la puerta.</h2>
+        <p>
+          InSILICE se encuentra en una fase temprana. Publicaremos nuevas capas del
+          proyecto cuando hayan sido probadas, documentadas y validadas.
+        </p>
+        <div class="actions">
+          <a class="button" href="https://github.com/InSILICE" target="_blank" rel="noreferrer">Seguir el desarrollo en GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner wrap">
+      <p>© 2026 InSILICE · Desarrollo independiente en curso.</p>
+      <p><a href="https://github.com/InSILICE/insilice.github.io">Código de esta web ↗</a></p>
+    </div>
+  </footer>
+</body>
+</html>
